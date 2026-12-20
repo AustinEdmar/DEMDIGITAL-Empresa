@@ -81,7 +81,7 @@ jobs:
             docker compose run --rm --no-deps -T --user "$(id -u):$(id -g)" -e COMPOSER_HOME=/tmp/composer composer install --no-dev --optimize-autoloader --no-interaction --no-progress
 
             echo "==> 5/8 A subir os serviços"
-            docker compose up -d --remove-orphans postgres redis php app nextjs horizon reverb mailhog
+            docker compose up -d --remove-orphans postgres redis php app nextjs horizon mailhog
 
             echo "==> 6/8 À espera do Postgres"
             status="sem-container"
@@ -104,7 +104,7 @@ jobs:
             docker compose exec -T php sh -c 'echo "uid=$(id -u)"; ls -ln .env; test -r .env && echo ".env legivel" || echo ".env NAO legivel"'
             docker compose exec -T php php artisan migrate:refresh --seed --force
             docker compose exec -T php php artisan storage:link || true
-            docker compose restart horizon reverb
+            docker compose restart horizon 
 
             echo "==> 8/8 Limpeza e verificação"
             docker image prune -f
