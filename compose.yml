@@ -16,15 +16,21 @@ services:
     restart: unless-stopped
     ports:
       - "80:80"
-      - "8080:8080"
+      - "443:443"
+      # 8080 removido: o Laravel passa a ser servido em https://api.demdigital.ao
+      # (continua acessível internamente na rede docker como app:8080)
     volumes:
       - ./src:/var/www/html:cached
+      - ./certbot/conf:/etc/letsencrypt:ro
+      - ./certbot/www:/var/www/certbot:ro
+    # recarrega o nginx a cada 6h para apanhar certificados renovados
+    command: >
+      /bin/sh -c 'while :; do sleep 6h & wait $${!}; nginx -s reload; done & nginx -g "daemon off;"'
     depends_on:
       - php
       - postgres
       - mailhog
       - nextjs
-
     networks:
       - laravel
 
@@ -185,6 +191,16 @@ services:
     networks:
       - laravel
 
+  certbot:
+    container_name: certbotDDG
+    image: certbot/certbot
+    restart: unless-stopped
+    volumes:
+      - ./certbot/conf:/etc/letsencrypt
+      - ./certbot/www:/var/www/certbot
+    entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew --webroot -w /var/www/certbot; sleep 12h & wait $${!}; done;'"
+    networks:
+      - laravel
   mailhog:
     container_name: mailhogDDG
     image: mailhog/mailhog:latest

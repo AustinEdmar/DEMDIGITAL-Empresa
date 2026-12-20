@@ -36,9 +36,7 @@ services:
       args:
         - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
         - NEXT_PUBLIC_API_IMAGE=${NEXT_PUBLIC_API_IMAGE}
-        - NEXT_PUBLIC_REVERB_APP_KEY=${REVERB_APP_KEY}
-        - NEXT_PUBLIC_REVERB_HOST=${NEXT_PUBLIC_REVERB_HOST}
-        - NEXT_PUBLIC_REVERB_PORT=${NEXT_PUBLIC_REVERB_PORT}
+
     restart: unless-stopped
     networks:
       - laravel
@@ -73,44 +71,13 @@ services:
       - laravel
     entrypoint: [ "/bin/sh", "-c", "chmod +x /horizon-entrypoint.sh && /horizon-entrypoint.sh" ]
 
-  reverb:
-    container_name: reverbDDG
-    build:
-      context: ./dockerfiles
-      dockerfile: php.dockerfile
-      args:
-        - UID=${UID:-1000}
-        - GID=${GID:-1000}
-    restart: always
-    user: root
-    volumes:
-      - ./src:/var/www/html
-      - ./dockerfiles/reverb-entrypoint.sh:/reverb-entrypoint.sh
-    environment:
-      - DB_CONNECTION=pgsql
-      - DB_HOST=postgres
-      - DB_PORT=5432
-      - DB_DATABASE=${DB_DATABASE}
-      - DB_USERNAME=${DB_USERNAME}
-      - DB_PASSWORD=${DB_PASSWORD}
-      - REVERB_APP_ID=${REVERB_APP_ID}
-      - REVERB_APP_KEY=${REVERB_APP_KEY}
-      - REVERB_APP_SECRET=${REVERB_APP_SECRET}
-      - REVERB_SERVER_HOST=0.0.0.0
-      - REVERB_SERVER_PORT=8081
-    ports:
-      - "8081:8081"
-    networks:
-      - laravel
-    entrypoint: [ "/bin/sh", "-c", "chmod +x /reverb-entrypoint.sh && /reverb-entrypoint.sh" ]
-
   postgres:
     container_name: postgresDDG
     image: postgres:16-alpine
     restart: always
     tty: true
     ports:
-      - "127.0.0.1:5432:5432"
+      - "127.0.0.1:5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     environment:
@@ -151,7 +118,7 @@ services:
     image: redis:alpine
     restart: unless-stopped
     ports:
-      - "127.0.0.1:6379:6379"
+      - "127.0.0.1:6380:6379"
     networks:
       - laravel
 
@@ -223,7 +190,7 @@ services:
     image: mailhog/mailhog:latest
     restart: unless-stopped
     ports:
-      - "127.0.0.1:1025:1025"
-      - "127.0.0.1:8025:8025"
+      - "127.0.0.1:1026:1025"
+      - "127.0.0.1:8026:8025"
     networks:
       - laravel
