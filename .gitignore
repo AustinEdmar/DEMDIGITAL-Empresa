@@ -1,0 +1,41 @@
+# Docker / segredos
+/.env
+/postgres/
+
+# Laravel (src)
+/src/.phpunit.cache
+/src/node_modules
+/src/public/build
+/src/public/hot
+/src/public/storage
+/src/storage/*.key
+/src/storage/app/agt-keys/
+/src/vendor
+/src/.env
+/src/.env.backup
+/src/.env.production
+/src/.phpactor.json
+/src/.phpunit.result.cache
+/src/Homestead.json
+/src/Homestead.yaml
+/src/auth.json
+/src/npm-debug.log
+/src/yarn-error.log
+
+# Next.js (Front)
+/Front/node_modules
+/Front/.next/
+/Front/out/
+/Front/build
+/Front/.env*
+!/Front/.env.example
+
+# Chaves
+*.pem
+*.key
+
+# Editores
+.fleet
+.idea
+.vscode
+.zed

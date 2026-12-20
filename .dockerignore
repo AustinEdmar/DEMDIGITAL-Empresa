@@ -1,0 +1,4 @@
+KambaPOSApi/postgres/
+**/node_modules
+**/.next
+**/.git

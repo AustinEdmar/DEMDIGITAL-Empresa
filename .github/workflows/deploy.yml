@@ -1,0 +1,113 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-producao
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  APP_DIR: /home/deploy/kambapos
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Gerar ficheiros .env a partir dos secrets
+        env:
+          ENV_ROOT: ${{ secrets.ENV_ROOT }}
+          ENV_SRC: ${{ secrets.ENV_SRC }}
+        run: |
+          test -n "$ENV_ROOT" || { echo "Falta o secret ENV_ROOT"; exit 1; }
+          test -n "$ENV_SRC"  || { echo "Falta o secret ENV_SRC";  exit 1; }
+          mkdir -p deploy-envs
+          printf '%s\n' "$ENV_ROOT" > deploy-envs/root.env
+          printf '%s\n' "$ENV_SRC"  > deploy-envs/src.env
+
+      - name: Enviar .env para o servidor
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          source: "deploy-envs/*"
+          target: "${{ env.APP_DIR }}/.deploy-envs"
+          strip_components: 1
+          overwrite: true
+
+      - name: Deploy no servidor
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          GH_SHA: ${{ github.sha }}
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          envs: GH_TOKEN,GH_REPO,GH_SHA,APP_DIR
+          script_stop: true
+          command_timeout: 40m
+          script: |
+            set -e
+            cd "$APP_DIR"
+
+            echo "==> 1/8 A obter o código"
+            [ -d .git ] || git init -q
+            git fetch --depth=1 "https://x-access-token:${GH_TOKEN}@github.com/${GH_REPO}.git" "${GH_SHA}"
+            git checkout -q -f -B main FETCH_HEAD
+
+            echo "==> 2/8 A instalar os .env"
+            cp .deploy-envs/root.env .env
+            cp .deploy-envs/src.env src/.env
+            rm -rf .deploy-envs
+            chmod 600 .env src/.env
+            if ! grep -qx "UID=$(id -u)" .env || ! grep -qx "GID=$(id -g)" .env; then
+              echo "ERRO: no secret ENV_ROOT, UID tem de ser $(id -u) e GID tem de ser $(id -g)"
+              exit 1
+            fi
+
+            echo "==> 3/8 Build das imagens"
+            docker compose build
+
+            echo "==> 4/8 Composer install"
+            docker compose run --rm --no-deps -T --user "$(id -u):$(id -g)" -e COMPOSER_HOME=/tmp/composer composer install --no-dev --optimize-autoloader --no-interaction --no-progress
+
+            echo "==> 5/8 A subir os serviços"
+            docker compose up -d --remove-orphans postgres redis php app nextjs horizon reverb mailhog
+
+            echo "==> 6/8 À espera do Postgres"
+            status="sem-container"
+            for i in $(seq 1 40); do
+              status=$(docker inspect -f '{{.State.Health.Status}}' postgresX 2>/dev/null || echo "sem-container")
+              echo "postgres: $status ($i/40)"
+              [ "$status" = "healthy" ] && break
+              sleep 3
+            done
+            if [ "$status" != "healthy" ]; then
+              echo "ERRO: Postgres não ficou saudável"
+              docker compose ps -a
+              docker compose logs --tail=60 postgres
+              exit 1
+            fi
+
+            echo "==> 7/8 Permissões + migrations"
+            docker compose exec -T -u root php sh -c 'chown -R laravel:laravel storage bootstrap/cache && chmod -R 775 storage bootstrap/cache'
+            docker compose exec -T php php artisan optimize:clear
+            docker compose exec -T php sh -c 'echo "uid=$(id -u)"; ls -ln .env; test -r .env && echo ".env legivel" || echo ".env NAO legivel"'
+            docker compose exec -T php php artisan migrate:refresh --seed --force
+            docker compose exec -T php php artisan storage:link || true
+            docker compose restart horizon reverb
+
+            echo "==> 8/8 Limpeza e verificação"
+            docker image prune -f
+            docker compose ps
+            curl -fsS --retry 10 --retry-delay 3 --retry-connrefused -o /dev/null http://127.0.0.1:8080/up && echo "API OK" || echo "AVISO: /up não respondeu"
+                        curl -fsS --retry 10 --retry-delay 3 --retry-connrefused -o /dev/null http://127.0.0.1:80 && echo "Front OK" || echo "AVISO: front não respondeu"
