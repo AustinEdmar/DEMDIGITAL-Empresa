@@ -3,6 +3,7 @@
 namespace App\Mail;
 
 use App\Models\Contacto;
+use App\Models\Contactos;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -15,7 +16,7 @@ class NovoContactoMail extends Mailable implements ShouldQueue
 {
     use Queueable, SerializesModels;
 
-    public function __construct(public Contacto $contacto)
+    public function __construct(public Contactos $contacto)
     {
     }
 

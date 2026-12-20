@@ -2,7 +2,8 @@
 
 return [
     'frontend_url' => env('FRONTEND_URL', 'http://localhost:3000'),
-    'email_contactos' => env('DEM_EMAIL_CONTACTOS'),
+    //  'email_contactos' => env('DEM_EMAIL_CONTACTOS'),
+    'email_contactos_suporte' => env('DEM_EMAIL_CONTACTOS_SUPORTE'),
 
     'admin' => [
         'nome' => env('ADMIN_NAME', 'Administrador'),

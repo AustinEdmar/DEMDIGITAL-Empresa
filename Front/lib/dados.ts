@@ -12,7 +12,7 @@ export type Parceiro = { nome: string; logo?: string; url?: string }; // logo: "
 export type Numero = { v: string; l: string };
 /* ====== CONFIRME ANTES DE PUBLICAR ====== */
 export const EMPRESA = { nome: "DEM DIGITAL – Comércio e Serviços, (SU), LDA", nif: "", morada: "Luanda, Angola" };
-export const CONTACTO = { email: "geral@demdigital.ao", whatsapp: "244900000000", linkedin: "" }; // placeholders: troque pelos reais
+export const CONTACTO = { email: "comercial@demdigital.ao", whatsapp: "244959131273", linkedin: "" }; // placeholders: troque pelos reais
 
 // Só passe a true quando o certificado da AGT existir.
 export const AGT_CERTIFICADO: boolean = false;

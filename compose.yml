@@ -15,7 +15,7 @@ services:
         - GID=${GID:-1000}
     restart: unless-stopped
     ports:
-      # - "80:80"
+      - "80:80"
       - "8080:8080"
     volumes:
       - ./src:/var/www/html:cached
@@ -23,8 +23,8 @@ services:
       - php
       - postgres
       - mailhog
-      #  - nextjs
-      #- reverb
+      - nextjs
+
     networks:
       - laravel
 
@@ -142,8 +142,7 @@ services:
     depends_on:
       - postgres
       - redis
-      #- reverb
-      #- horizon
+      - horizon
     networks:
       - laravel
 
