@@ -124,9 +124,9 @@ export const SOBRE: Sobre = {
     "Cada cliente recebe o software instalado, com os seus dados e utilizadores, a equipa formada e suporte depois do arranque.",
     "Pensamos os produtos para a realidade do país: facturação alinhada com a AGT, pagamentos locais e equipamento usado em Angola.",
   ],
-  fundacao: "",   // ex.: "2021"
-  missao: "",     // uma frase, ex.: "Pôr a tecnologia ao serviço do dia a dia das empresas angolanas."
+  fundacao: "2021",   // ex.: "2021"
+  missao: "Pôr a tecnologia ao serviço do dia a dia das empresas angolanas.",     // uma frase, ex.: "Pôr a tecnologia ao serviço do dia a dia das empresas angolanas."
   equipa: [],     // ex.: [{ nome: "Nome", cargo: "Cargo", foto: "/equipa/nome.jpg" }]
 };
 
-export const TECNOLOGIAS = ["Kotlin Multiplatform", "Android", "iOS · SwiftUI", "Laravel", "Next.js", "Vue", "MySQL"];
+export const TECNOLOGIAS = ["Kotlin Multiplatform", "Android", "iOS"];
