@@ -146,15 +146,13 @@ export default function ScrollPath() {
     }, []);
 
     return (
-        <div className="snake-host">
-            <svg ref={svg} className="snake" aria-hidden="true">
-                <path ref={bg} className="snake-bg" />
-                <path ref={fg} className="snake-fg" />
-                <g ref={dot} className="snake-dot">
-                    <circle r="16" className="snake-halo" />
-                    <circle r="6.5" className="snake-core" />
-                </g>
-            </svg>
-        </div>
+        <svg ref={svg} className="snake" aria-hidden="true">
+            <path ref={bg} className="snake-bg" />
+            <path ref={fg} className="snake-fg" />
+            <g ref={dot} className="snake-dot">
+                <circle r="16" className="snake-halo" />
+                <circle r="6.5" className="snake-core" />
+            </g>
+        </svg>
     );
 }
