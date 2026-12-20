@@ -73,37 +73,6 @@ services:
       - laravel
     entrypoint: [ "/bin/sh", "-c", "chmod +x /horizon-entrypoint.sh && /horizon-entrypoint.sh" ]
 
-  reverb:
-    container_name: reverbDDG
-    build:
-      context: ./dockerfiles
-      dockerfile: php.dockerfile
-      args:
-        - UID=${UID:-1000}
-        - GID=${GID:-1000}
-    restart: always
-    user: root
-    volumes:
-      - ./src:/var/www/html
-      - ./dockerfiles/reverb-entrypoint.sh:/reverb-entrypoint.sh
-    environment:
-      - DB_CONNECTION=pgsql
-      - DB_HOST=postgres
-      - DB_PORT=5432
-      - DB_DATABASE=${DB_DATABASE}
-      - DB_USERNAME=${DB_USERNAME}
-      - DB_PASSWORD=${DB_PASSWORD}
-      - REVERB_APP_ID=${REVERB_APP_ID}
-      - REVERB_APP_KEY=${REVERB_APP_KEY}
-      - REVERB_APP_SECRET=${REVERB_APP_SECRET}
-      - REVERB_SERVER_HOST=0.0.0.0
-      - REVERB_SERVER_PORT=8081
-    ports:
-      - "8081:8081"
-    networks:
-      - laravel
-    entrypoint: [ "/bin/sh", "-c", "chmod +x /reverb-entrypoint.sh && /reverb-entrypoint.sh" ]
-
   postgres:
     container_name: postgresDDG
     image: postgres:16-alpine
