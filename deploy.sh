@@ -20,7 +20,7 @@ $COMPOSE exec -T php php artisan optimize
 
 echo "==> [5/6] Subir tudo"
 $COMPOSE up -d --remove-orphans
-$COMPOSE restart horizon reverb
+$COMPOSE restart horizon
 
 echo "==> [6/6] Limpeza"
 docker image prune -f

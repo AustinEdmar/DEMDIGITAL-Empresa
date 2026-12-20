@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 env:
-  APP_DIR: /home/deploy/kambapos
+  APP_DIR: /home/deploy/demdigital
 
 jobs:
   deploy:
