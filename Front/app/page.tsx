@@ -96,7 +96,7 @@ export default async function Home() {
         <div className="wrap sobre-in">
           <div>
             <span className="tag lbl"><i />Sobre nós</span>
-            <Split as="h2" className="sp" style={{ marginTop: 16 }} parts={["Uma empresa angolana", "\n", { t: "que cria software.", cls: "soft" }]} />
+            <Split as="h2" className="sp" style={{ marginTop: 16 }} parts={["Uma empresa", "\n", { t: "angolana do ramo de software.", cls: "soft" }]} />
             <p className="sobre-p">{SOBRE.resumo}</p>
             {SOBRE.paragrafos[0] && <p className="sobre-p">{SOBRE.paragrafos[0]}</p>}
             <div className="cta-line">

@@ -118,7 +118,7 @@ export type Sobre = {
 
 // Texto da página "Sobre nós". Edite à vontade. Campos vazios = não aparecem.
 export const SOBRE: Sobre = {
-  resumo: "A DEM DIGITAL desenvolve e vende software para empresas e instituições angolanas: gestão de filas, POS e facturação, reservas de autocarros e gestão de visitantes.",
+  resumo: "A DEM DIGITAL somos uma empresa angolana no sector tecnologico.",
   paragrafos: [
     "Somos uma empresa angolana com sede em Luanda. Desenhamos e programamos os nossos próprios softwares e vendemo-los a empresas e instituições.",
     "Cada cliente recebe o software instalado, com os seus dados e utilizadores, a equipa formada e suporte depois do arranque.",
