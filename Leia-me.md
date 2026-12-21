@@ -40,7 +40,7 @@ Para começar, certifique-se de ter o [Docker instalado](https://docs.docker.com
 Depois, navegue até o diretório clonado no seu terminal e inicie os containers do servidor web executando:
 
 docker-compose run --rm --user "$(id -u):$(id -g)" -e COMPOSER_HOME=/tmp/composer composer install
-```sh #
+```sh ##
 
 docker compose up -d --build app
 ```sudo chmod -R 777 ./src/bootstrap/cache
