@@ -14,7 +14,15 @@ export async function generateMetadata(): Promise<Metadata> {
     title: "DEM DIGITAL — Criamos software para empresas angolanas",
     description: site.descricao_site,
     icons: {
-      icon: ["/favicon.ico"],
+      icon: [
+        { url: "/logo.png", type: "image/png", sizes: "32x32" },
+        { url: "/logo.png", type: "image/png", sizes: "48x48" },
+        { url: "/logo.png", type: "image/png", sizes: "128x128" },
+        { url: "/logo.png", type: "image/png", sizes: "256x256" },
+        { url: "/logo.png", type: "image/png", sizes: "512x512" },
+      ],
+      shortcut: "/logo.png",
+      apple: "/logo.png",
     },
   };
 }
