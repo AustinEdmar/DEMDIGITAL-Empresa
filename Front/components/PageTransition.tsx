@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Image from "next/image";
 
 
 gsap.registerPlugin(ScrollTrigger);
@@ -216,7 +217,16 @@ export default function PageTransition({ nomes }: { nomes: Record<string, string
             <div className="pt-panel" ref={panel} />
             <div className="pt-body">
                 <div className="pt-top" ref={topo}>
-                    <span className="pt-logo"><i />DEM DIGITAL</span>
+                    <span className="pt-logo">
+                        <Image
+                            src="/demlogo.png"
+                            alt="DEM DIGITAL"
+                            width={160}
+                            height={50}
+                            priority
+                            className="logo-img"
+                        />
+                    </span>
                     <span>Luanda, Angola</span>
                 </div>
                 <div className="pt-title" ref={titulo} />
