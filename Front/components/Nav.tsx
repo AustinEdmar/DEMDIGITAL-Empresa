@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Image from "next/image";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -69,7 +70,6 @@ export default function Nav() {
         href="/"
         data-cur="Topo"
         onClick={(e) => {
-          // já estamos na home: sobe suavemente em vez de recarregar a rota
           if (location.pathname === "/") {
             e.preventDefault();
             if (window.__lenis) window.__lenis.scrollTo(0, { duration: 1.2 });
@@ -77,7 +77,14 @@ export default function Nav() {
           }
         }}
       >
-        <i />DEM DIGITAL
+        <Image
+          src="/demlogo.png"
+          alt="DEM DIGITAL"
+          width={160}
+          height={50}
+          priority
+          className="logo-img"
+        />
       </Link>
       <div className="links">
         <Link href="/sobre">Sobre nós</Link>

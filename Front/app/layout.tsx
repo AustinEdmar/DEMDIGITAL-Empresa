@@ -11,7 +11,7 @@ import type { ReactNode } from "react";
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSite();
   return {
-    title: "DEM DIGITAL — Criamos software para empresas angolanas",
+    title: "DEM DIGITAL — Inovação e Eficiência",
     description: site.descricao_site,
     icons: {
       icon: [
