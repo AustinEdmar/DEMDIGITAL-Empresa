@@ -17,7 +17,7 @@ export const CONTACTO = { email: "comercial@demdigital.ao", whatsapp: "244959131
 // Só passe a true quando o certificado da AGT existir.
 export const AGT_CERTIFICADO: boolean = false;
 export const AGT_CURTO = AGT_CERTIFICADO ? "Facturação certificada" : "Preparado para a AGT";
-export const DESCRICAO_SITE = `A DEM DIGITAL desenvolve e vende software para empresas e instituições angolanas: gestão de filas, POS e facturação (${AGT_CERTIFICADO ? "certificado pela AGT" : "preparado para a AGT"}), reservas de autocarros e gestão de visitantes.`;
+export const DESCRICAO_SITE = `A DEM DIGITAL desenvolve e vende software para empresas e instituições angolanas: gestão de filas, POS e facturação (${AGT_CERTIFICADO ? "certificado pela AGT" : "preparado para a AGT"}) e gestão de visitantes.`;
 
 // Só reais. Vazios = a secção não aparece.
 //export const CLIENTES: string[] = [];
@@ -72,7 +72,7 @@ export const P: Produto[] = [
     inclui: [AGT_CERTIFICADO ? "Facturação conforme a AGT" : "Facturação preparada para a AGT", "Gestão de stock", "Multi-loja e perfis de utilizador", "Fecho de caixa e relatórios"],
     kpi: ["Vendas", "48", "Stock em falta", "7"], codigo: "12.500 Kz", setor: "Comércio", plataforma: "Web · Terminal", stack: "Laravel · MySQL", fiscal: true,
   },
-  { id: "autocarros", frase: "Uma app para viajar entre províncias", resto: " com escolha de lugar e bilhete no telemóvel.", nome: "Reserva de autocarros", desc: "Venda bilhetes entre províncias com escolha de lugar.", ideal: "Transportadoras e terminais", inclui: ["Rotas e horários", "Mapa de lugares", "Bilhete com QR", "App Android e iOS"], kpi: ["Reservas", "32", "Lugares livres", "12"], codigo: "LB-204", setor: "Mobilidade", plataforma: "Android · iOS", stack: "Kotlin Multiplatform" },
+  { id: "monitor", frase: "Um  que monitor de falhas do seus sistemas  (Internet, Energia, Servidores).", resto: " seja notificado quando houve por email, sms ou whatsapp.", nome: "Monitoramento de sistemas", desc: "Monitoramento de sistemas de informática.", ideal: "Empresas e instituições", inclui: ["Monitoramento de internet", "Monitoramento de energia", "Monitoramento de servidores", "Notificações por email, sms ou whatsapp"], kpi: ["Internet", "99.9", "Energia", "99.9"], codigo: "LB-204", setor: "Mobilidade", plataforma: "Android · iOS", stack: "Kotlin Multiplatform" },
   { id: "visitantes", frase: "Registo, controlo de acessos", resto: " e relatórios em tempo real para empresas e instituições.", nome: "Gestão de visitantes", desc: "Registe entradas e saiba quem está no edifício.", ideal: "Empresas e instituições", inclui: ["Check-in e check-out", "Cartões de visitante", "Histórico pesquisável", "Alertas ao anfitrião"], kpi: ["No edifício", "9", "Visitas hoje", "37"], codigo: "V-118", setor: "Corporativo", plataforma: "Web", stack: "Next.js · Laravel" },
 ];
 
@@ -86,7 +86,7 @@ export const PLANOS: Plano[] = [
 export const DORES = [
   { id: "filas", dor: "Clientes à espera sem saber quanto tempo falta", sol: "Senhas, chamada em monitor e relatórios de tempo de espera." },
   { id: "pos", dor: "Vendas, facturas e stock em sítios diferentes", sol: "Venda, facture e controle o stock num só sistema." },
-  { id: "autocarros", dor: "Bilhetes e lugares geridos à mão", sol: "Reservas com escolha de lugar e bilhete no telemóvel." },
+  { id: "monitor", dor: "Não sabe se os seus sistemas estão a funcionar corretamente?", sol: "Receba notificações por email, sms ou whatsapp quando os seus sistemas não estiverem a funcionar corretamente." },
   { id: "visitantes", dor: "Ninguém sabe ao certo quem está no edifício", sol: "Check-in, cartões de visitante e histórico pesquisável." },
 ];
 
