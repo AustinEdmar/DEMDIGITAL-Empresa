@@ -98,7 +98,7 @@ export const PASSOS: [string, string, string][] = [
 ];
 
 export const FAQ: { q: string; a: string }[] = [
-  { q: "Quem é a DEM DIGITAL?", a: `${EMPRESA.nome}, com sede em Luanda. Desenvolvemos e vendemos software para empresas e instituições angolanas: gestão de filas, POS e facturação, reservas de autocarros e gestão de visitantes.` },
+  { q: "Quem é a DEM DIGITAL?", a: `${EMPRESA.nome}, com sede em Luanda. Desenvolvemos e vendemos software para empresas e instituições angolanas: gestão de filas, POS facturação e gestão de visitantes.` },
   { q: "Como funciona, do pedido ao primeiro dia de uso?", a: "Começa com uma demonstração com exemplos do seu sector. Depois enviamos a proposta por escrito (licença, instalação e suporte), configuramos o software com os seus dados e utilizadores e formamos a sua equipa." },
   { q: "Posso ver o software antes de decidir?", a: "Sim. Peça uma demonstração e mostramos o software a funcionar, com exemplos do seu sector." },
   { q: "Quanto custa?", a: "O preço depende do software e da dimensão da empresa (uma loja, várias lojas ou uma instituição). Depois da demonstração recebe uma proposta por escrito." },
